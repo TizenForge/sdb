@@ -8,6 +8,14 @@ The crate [tizenforge-sdb](crates/tizenforge-sdb/README.md) connects to the `sdb
 tizenforge-sdb = { git = "https://github.com/TizenForge/sdb.git" }
 ```
 
+## Documentation
+
+- [SDB wire and service behavior](docs/protocol.md): the wire protocol and service limits.
+- [Appinstall commands and capture](docs/appinstall.md): the appinstall route and output capture.
+- [Host PC IP](docs/host-ip.md): `db/sdk/develop/ip` behavior.
+- [Concurrency and reconnect](docs/concurrency.md): transport limits and measurements.
+- [Loopback override](docs/loopback.md): the TV loopback override and crash recovery.
+
 ## License
 
 Copyright (C) 2026 TizenForge contributors.

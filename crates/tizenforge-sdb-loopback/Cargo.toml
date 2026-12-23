@@ -1,0 +1,22 @@
+[package]
+name = "tizenforge-sdb-loopback"
+description = "TV-local SDB loopback override for TizenForge tools on Samsung Tizen TVs"
+categories = ["os"]
+keywords = ["tizen", "samsung", "tv", "sdb"]
+readme = "README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[package.metadata.docs.rs]
+targets = ["armv7-unknown-linux-gnueabi"]
+
+[lints]
+workspace = true
+
+[dependencies]
+libc = "0.2"
+libloading = "0.8"
+tizenforge-sdb = { path = "../tizenforge-sdb" }
