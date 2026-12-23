@@ -1,0 +1,27 @@
+[package]
+name = "tizenforge-sdb"
+description = "Samsung SDB transport, multiplexed streams, host lock and appinstall capture"
+categories = ["network-programming", "os"]
+keywords = ["tizen", "samsung", "tv", "sdb"]
+readme = "README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[package.metadata.tizen]
+portable = true
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+targets = ["armv7-unknown-linux-gnueabi"]
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = "0.22"
+libc = "0.2"
+rand_core = { version = "0.6", features = ["getrandom"] }

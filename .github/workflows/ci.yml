@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  nix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            keep-going = true
+            log-lines = 200
+      - uses: cachix/cachix-action@v18
+        # Without the cache the job builds everything, so a cache error must not stop it.
+        continue-on-error: true
+        with:
+          name: tizenforge
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          skipPush: ${{ github.event_name == 'pull_request' }}
+          pushFilter: '(-source$|\.apk$|-android-cts-12$|android-sdk|androidsdk|androidenv|build-tools)'
+      - name: Check
+        run: nix flake check

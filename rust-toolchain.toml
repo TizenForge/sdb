@@ -1,0 +1,5 @@
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+# The TV target of loader: armv5te with cortex-a15 and hard float, set in the flags of the dev shell.
+targets = ["armv5te-unknown-linux-gnueabi"]
